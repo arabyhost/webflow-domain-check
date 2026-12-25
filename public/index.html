@@ -1,0 +1,21 @@
+<link rel="stylesheet" href="app.css" />
+
+<main>
+  <form id="ask" novalidate>
+    <div class="line">
+      <label for="domain" data-say="domain"></label>
+      <button type="button" id="language" class="quiet"></button>
+    </div>
+    <input id="domain" type="text" dir="ltr" list="domains" placeholder="example.com" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="note" />
+    <datalist id="domains"></datalist>
+    <button type="submit" id="check" class="primary" data-say="check"></button>
+    <p id="note" class="status" role="status"></p>
+  </form>
+  <div id="result"></div>
+</main>
+
+<script src="registries.js"></script>
+<script src="facts.js"></script>
+<script src="findings.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>

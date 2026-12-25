@@ -1,0 +1,186 @@
+:root {
+  --space: 8px;
+  --radius: 4px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background1);
+  color: var(--text1);
+  font: 12px/18px Inter, 'Segoe UI', Tahoma, system-ui, sans-serif;
+}
+
+main {
+  padding: calc(var(--space) * 1.5);
+}
+
+ul,
+dl,
+dd,
+p {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blueBorder);
+  outline-offset: 1px;
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  color: var(--text2);
+}
+
+.quiet {
+  padding: 0;
+  background: none;
+  color: var(--text2);
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 6px var(--space);
+  border: 1px solid var(--border1);
+  border-radius: var(--radius);
+  background: var(--backgroundInput);
+  color: var(--text1);
+  font: inherit;
+}
+
+[dir='rtl'] input {
+  text-align: right;
+}
+
+[aria-invalid='true'] {
+  border-color: var(--redBorder);
+}
+
+.primary {
+  width: 100%;
+  margin-top: var(--space);
+  padding: 6px calc(var(--space) * 1.5);
+  border-radius: var(--radius);
+  background: var(--actionPrimaryBackground);
+  color: var(--actionPrimaryText);
+  font-weight: 600;
+}
+
+.primary:hover:enabled {
+  background: var(--actionPrimaryBackgroundHover);
+}
+
+.status {
+  margin-top: var(--space);
+  color: var(--text2);
+}
+
+.status:empty {
+  display: none;
+}
+
+.summary {
+  margin-top: calc(var(--space) * 2);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+h2 {
+  margin: calc(var(--space) * 2) 0 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border1);
+  color: var(--text2);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* the state of a finding stands in a column of its own, so that the eye finds what to fix */
+.findings > li {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 0 var(--space);
+  padding: var(--space) 0;
+}
+
+.findings p {
+  overflow-wrap: anywhere;
+}
+
+.state {
+  color: var(--text2);
+}
+
+.bad > .state {
+  color: var(--redText);
+}
+
+.look > .state {
+  color: var(--orangeText);
+}
+
+.good > .state {
+  color: var(--greenText);
+}
+
+.records {
+  grid-column: 2;
+}
+
+.records > li {
+  margin-top: var(--space);
+  padding: var(--space);
+  border: 1px solid var(--border1);
+  border-radius: var(--radius);
+  background: var(--background2);
+}
+
+.records dl {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 0 calc(var(--space) * 1.5);
+  margin-top: 2px;
+}
+
+dt {
+  color: var(--text2);
+}
+
+/* one click selects the whole of a name or a value */
+dd {
+  overflow-wrap: anywhere;
+  font: 11px/16px ui-monospace, Menlo, Consolas, monospace;
+  unicode-bidi: isolate;
+  direction: ltr;
+  user-select: all;
+}
+
+[dir='rtl'] dd {
+  text-align: right;
+}
+
+.remove dd:last-child {
+  text-decoration: line-through;
+}
+
+.findings > .note {
+  color: var(--text2);
+}

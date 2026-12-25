@@ -1,0 +1,19 @@
+{
+  "name": "webflow-domain-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Webflow Designer Extension that says what keeps a site, its certificate or its email from working on a domain",
+  "license": "MIT",
+  "author": "ArabyHost <support@arabyhost.com>",
+  "homepage": "https://arabyhost.com/en/tools/dns-lookup/",
+  "repository": "github:arabyhost/webflow-domain-check",
+  "scripts": {
+    "test": "node --test tests/panel.test.mjs",
+    "bundle": "webflow extension bundle",
+    "serve": "webflow extension serve"
+  },
+  "devDependencies": {
+    "@webflow/webflow-cli": "^1",
+    "playwright": "^1.50.0"
+  }
+}
