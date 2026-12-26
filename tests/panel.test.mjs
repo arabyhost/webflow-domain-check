@@ -45,7 +45,7 @@ const day = (days) => new Date(Date.now() + days * 86400000 + 3600000).toISOStri
 const card = (ends, status = []) => ({
   status,
   events: [{ eventAction: 'expiration', eventDate: day(ends) }],
-  entities: [{ roles: ['registrar'], vcardArray: ['vcard', [['version', {}, 'text', '4.0'], ['fn', {}, 'text', 'Example Registrar Ltd']]] }],
+  entities: [{ roles: ['registrar'], vcardArray: ['vcard', [['version', {}, 'text', '4.0'], ['fn', {}, 'text', 'Example Registrar, Inc.']]] }],
 });
 const REGISTRY = {
   'right-example.com': card(212),
@@ -126,7 +126,7 @@ test('a domain that is right', async () => {
   assert.equal(await state('One SPF record'), 'good');
   assert.equal(await state('There is a DMARC record'), 'good');
   assert.match(await finding('Registered until').textContent(), /in 212 days/);
-  assert.match(await finding('Registered with').textContent(), /Example Registrar Ltd/);
+  assert.match(await finding('Registered with').textContent(), /with \u2068Example Registrar, Inc\u2069\.$/);
   assert.deepEqual([...new Set(asked)].sort(), ['dns.google', 'rdap.verisign.com']);
   assert.deepEqual(errors, []);
 });

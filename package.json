@@ -1,6 +1,6 @@
 {
   "name": "webflow-domain-check",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "A Webflow Designer Extension that says what keeps a site, its certificate or its email from working on a domain",
   "license": "MIT",

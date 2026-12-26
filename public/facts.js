@@ -89,7 +89,8 @@ const Facts = (() => {
     return {
       state: 'known',
       ends: date('expiration'),
-      registrar: name ? name[3] : '',
+      // the sentence that names it ends with a stop of its own
+      registrar: name ? name[3].trim().replace(/\.$/, '') : '',
       hold: status.some((text) => /hold/i.test(text)),
       redemption: status.some((text) => /redemption|pending delete/i.test(text)),
     };
