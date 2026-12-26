@@ -16,7 +16,7 @@ const Facts = (() => {
     const text = typed.trim().toLowerCase();
     let name;
     try {
-      name = new URL(/^[a-z]+:\/\//.test(text) ? text : `http://${text}`).hostname;
+      name = new URL(/^[a-z]+:\/\//.test(text) ? text : `https://${text}`).hostname;
     } catch (error) {
       return '';
     }

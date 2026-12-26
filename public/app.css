@@ -1,8 +1,3 @@
-:root {
-  --space: 8px;
-  --radius: 4px;
-}
-
 * {
   box-sizing: border-box;
 }
@@ -15,7 +10,7 @@ body {
 }
 
 main {
-  padding: calc(var(--space) * 1.5);
+  padding: 12px;
 }
 
 ul,
@@ -59,9 +54,9 @@ button:disabled {
 input {
   display: block;
   width: 100%;
-  padding: 6px var(--space);
+  padding: 6px 8px;
   border: 1px solid var(--border1);
-  border-radius: var(--radius);
+  border-radius: 4px;
   background: var(--backgroundInput);
   color: var(--text1);
   font: inherit;
@@ -77,9 +72,9 @@ input {
 
 .primary {
   width: 100%;
-  margin-top: var(--space);
-  padding: 6px calc(var(--space) * 1.5);
-  border-radius: var(--radius);
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-radius: 4px;
   background: var(--actionPrimaryBackground);
   color: var(--actionPrimaryText);
   font-weight: 600;
@@ -90,7 +85,7 @@ input {
 }
 
 .status {
-  margin-top: var(--space);
+  margin-top: 8px;
   color: var(--text2);
 }
 
@@ -99,13 +94,13 @@ input {
 }
 
 .summary {
-  margin-top: calc(var(--space) * 2);
+  margin-top: 16px;
   font-size: 14px;
   font-weight: 600;
 }
 
 h2 {
-  margin: calc(var(--space) * 2) 0 0;
+  margin: 16px 0 0;
   padding-bottom: 4px;
   border-bottom: 1px solid var(--border1);
   color: var(--text2);
@@ -117,8 +112,8 @@ h2 {
 .findings > li {
   display: grid;
   grid-template-columns: 52px minmax(0, 1fr);
-  gap: 0 var(--space);
-  padding: var(--space) 0;
+  gap: 0 8px;
+  padding: 8px 0;
 }
 
 .findings p {
@@ -146,17 +141,17 @@ h2 {
 }
 
 .records > li {
-  margin-top: var(--space);
-  padding: var(--space);
+  margin-top: 8px;
+  padding: 8px;
   border: 1px solid var(--border1);
-  border-radius: var(--radius);
+  border-radius: 4px;
   background: var(--background2);
 }
 
 .records dl {
   display: grid;
   grid-template-columns: auto auto minmax(0, 1fr);
-  gap: 0 calc(var(--space) * 1.5);
+  gap: 0 12px;
   margin-top: 2px;
 }
 
